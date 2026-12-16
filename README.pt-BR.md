@@ -23,42 +23,20 @@ uma implementação para Fabric.
 
 Escolha a versão correspondente à sua versão do Minecraft. A tabela contém os JARs no GitHub; o selo do Modrinth acima mostra as versões publicadas lá.
 
-### Versões padrão para Fabric
-
 | Minecraft / Port | Mods Fabric obrigatórios | Java | Download |
 | --- | --- | --- | --- |
-| **26.3**<br>SimpleBackups Fabric 26.3.0 | Fabric Loader ≥ 0.19.5<br>Fabric API ≥ 0.161.0+26.3<br>Forge Config API Port ≥ 26.3.1 | 25+ | [JAR no GitHub](artifacts/26.3/simplebackups-fabric-26.3.0.jar) |
-| **26.2**<br>SimpleBackups Fabric 26.2.1 | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.158.0+26.2<br>Forge Config API Port ≥ 26.2.1 | 25+ | [JAR no GitHub](artifacts/26.2/simplebackups-fabric-26.2.1.jar) |
-| **26.1–26.1.2**<br>SimpleBackups Fabric 26.1.5 | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.149.1+26.1.2<br>Forge Config API Port ≥ 26.1.5 | 25+ | [JAR no GitHub](artifacts/26.1/simplebackups-fabric-26.1.5.jar) |
-| **1.21.11**<br>SimpleBackups Fabric 21.11.6 | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.141.6+1.21.11<br>Forge Config API Port ≥ 21.11.1 | 21+ | [JAR no GitHub](artifacts/1.21.11/simplebackups-fabric-21.11.6.jar) |
-| **1.21.1**<br>SimpleBackups Fabric 4.0.30 | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.116.15+1.21.1<br>Forge Config API Port ≥ 21.1.1 | 21+ | [JAR no GitHub](artifacts/1.21.1/simplebackups-fabric-4.0.30.jar) |
-| **1.20.1**<br>SimpleBackups Fabric 3.1.25 | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.92.12+1.20.1<br>Forge Config API Port ≥ 8.0.0 | 17+ | [JAR no GitHub](artifacts/1.20.1/simplebackups-fabric-3.1.25.jar) |
-
-Branches do código-fonte: [`fabric/26.3`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.3),
-[`fabric/26.2`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.2),
-[`fabric/26.1`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.1),
-[`fabric/1.21.x`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.x),
-[`fabric/1.21.1`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.1) e
-[`fabric/1.20.x`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.20.x).
-
-### Prévia da versão com GUI
-
-Adiciona um botão de restauração de backups à seleção de mundos no modo de um
-jogador. Permite restaurar backups completos, incrementais e diferenciais já
-criados pela versão padrão nos formatos ZIP, ZSTD e SBK. Restaure como um novo
-mundo com o nome original e a data e hora do backup, ou substitua o mundo
-selecionado após criar um backup do mundo atual no formato configurado. Esse
-backup de **Rollback** aparece na mesma lista e segue os limites normais de
-retenção e armazenamento.
-
-| Minecraft | Versão com GUI / código-fonte | Download |
-| --- | --- | --- |
-| **26.3** | [26.3.0-gui](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.3-gui) | [JAR no GitHub](artifacts/26.3-gui/simplebackups-fabric-26.3.0-gui.jar) |
-| **26.1.x (26.1–26.1.2)** | [26.1.5-gui](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.1-gui) | [JAR no GitHub](artifacts/26.1-gui/simplebackups-fabric-26.1.5-gui.jar) |
-
-Os requisitos de mods Fabric e Java são os mesmos da versão correspondente acima.
-Substitua o JAR da versão padrão por este e mantenha apenas um JAR do
-SimpleBackups Fabric na pasta `mods`.
+| **26.4**<br>[SimpleBackups Fabric 26.4.0](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.4) | Fabric Loader ≥ 0.20.1<br>Fabric API ≥ 0.169.4+26.4<br>Forge Config API Port ≥ 26.4.2 | 25+ | [JAR no GitHub](artifacts/26.4/simplebackups-fabric-26.4.0.jar) |
+| **26.3**<br>[SimpleBackups Fabric 26.3.2](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.3) | Fabric Loader ≥ 0.19.5<br>Fabric API ≥ 0.161.0+26.3<br>Forge Config API Port ≥ 26.3.1 | 25+ | [JAR no GitHub](artifacts/26.3/simplebackups-fabric-26.3.2.jar) |
+| **26.2**<br>[SimpleBackups Fabric 26.2.4](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.2) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.158.0+26.2<br>Forge Config API Port ≥ 26.2.1 | 25+ | [JAR no GitHub](artifacts/26.2/simplebackups-fabric-26.2.4.jar) |
+| **26.1–26.1.2**<br>[SimpleBackups Fabric 26.1.7](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.1) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.149.1+26.1.2<br>Forge Config API Port ≥ 26.1.5 | 25+ | [JAR no GitHub](artifacts/26.1/simplebackups-fabric-26.1.7.jar) |
+| **1.21.11**<br>[SimpleBackups Fabric 21.11.6](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.x) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.141.6+1.21.11<br>Forge Config API Port ≥ 21.11.1 | 21+ | [JAR no GitHub](artifacts/1.21.11/simplebackups-fabric-21.11.6.jar) |
+| **1.21.9–1.21.10**<br>[SimpleBackups Fabric 21.9.10](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.9) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.134.1+1.21.9<br>Forge Config API Port ≥ 21.9.8 | 21+ | [JAR no GitHub](artifacts/1.21.9/simplebackups-fabric-21.9.10.jar) |
+| **1.21.6–1.21.8**<br>[SimpleBackups Fabric 21.6.13](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.6) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.128.2+1.21.6<br>Forge Config API Port ≥ 21.6.4 | 21+ | [JAR no GitHub](artifacts/1.21.6/simplebackups-fabric-21.6.13.jar) |
+| **1.21.1**<br>[SimpleBackups Fabric 4.0.30](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.1) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.116.15+1.21.1<br>Forge Config API Port ≥ 21.1.1 | 21+ | [JAR no GitHub](artifacts/1.21.1/simplebackups-fabric-4.0.30.jar) |
+| **1.20.1**<br>[SimpleBackups Fabric 3.1.25](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.20.x) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.92.12+1.20.1<br>Forge Config API Port ≥ 8.0.0 | 17+ | [JAR no GitHub](artifacts/1.20.1/simplebackups-fabric-3.1.25.jar) |
+| **1.19.4**<br>[SimpleBackups Fabric 2.2.11](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.19.x) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.87.2+1.19.4<br>Forge Config API Port ≥ 6.0.2 | 17+ | [JAR no GitHub](artifacts/1.19.4/simplebackups-fabric-2.2.11.jar) |
+| **1.19.2**<br>[SimpleBackups Fabric 2.1.15](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.19.2) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.77.0+1.19.2<br>Forge Config API Port ≥ 4.2.11 | 17+ | [JAR no GitHub](artifacts/1.19.2/simplebackups-fabric-2.1.15.jar) |
+| **1.18.2**<br>[SimpleBackups Fabric 1.1.18](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.18.x) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.77.0+1.18.2<br>Forge Config API Port ≥ 3.2.4 | 17+ | [JAR no GitHub](artifacts/1.18.2/simplebackups-fabric-1.1.18.jar) |
 
 ## Instalação
 
@@ -75,7 +53,7 @@ estiver ausente ou for incompatível.
 
 - Backups programados enquanto um mundo está em execução
 - Backups manuais pelo comando `/simplebackups backup start`
-- Modos de backup completo, incremental e diferencial
+- Backups completos e incrementais, com backups diferenciais a partir do Minecraft 1.20.1
 - Nomes de configuração e estrutura de diretórios existentes do SimpleBackups
 - Mesclagem de cadeias de backup e controle do limite de armazenamento
 - Suporte a servidores dedicados e integrados

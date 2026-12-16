@@ -20,38 +20,20 @@
 
 請選擇與你的 Minecraft 版本相符的發布版本。表格提供 GitHub JAR；上方的 Modrinth 徽章可查看已在 Modrinth 發布的版本。
 
-### 一般 Fabric 移植版
-
 | Minecraft / 移植版本 | 必要的 Fabric 前置 Mod | Java | 下載 |
 | --- | --- | --- | --- |
-| **26.3**<br>SimpleBackups Fabric 26.3.0 | Fabric Loader ≥ 0.19.5<br>Fabric API ≥ 0.161.0+26.3<br>Forge Config API Port ≥ 26.3.1 | 25+ | [GitHub JAR](artifacts/26.3/simplebackups-fabric-26.3.0.jar) |
-| **26.2**<br>SimpleBackups Fabric 26.2.1 | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.158.0+26.2<br>Forge Config API Port ≥ 26.2.1 | 25+ | [GitHub JAR](artifacts/26.2/simplebackups-fabric-26.2.1.jar) |
-| **26.1–26.1.2**<br>SimpleBackups Fabric 26.1.5 | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.149.1+26.1.2<br>Forge Config API Port ≥ 26.1.5 | 25+ | [GitHub JAR](artifacts/26.1/simplebackups-fabric-26.1.5.jar) |
-| **1.21.11**<br>SimpleBackups Fabric 21.11.6 | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.141.6+1.21.11<br>Forge Config API Port ≥ 21.11.1 | 21+ | [GitHub JAR](artifacts/1.21.11/simplebackups-fabric-21.11.6.jar) |
-| **1.21.1**<br>SimpleBackups Fabric 4.0.30 | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.116.15+1.21.1<br>Forge Config API Port ≥ 21.1.1 | 21+ | [GitHub JAR](artifacts/1.21.1/simplebackups-fabric-4.0.30.jar) |
-| **1.20.1**<br>SimpleBackups Fabric 3.1.25 | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.92.12+1.20.1<br>Forge Config API Port ≥ 8.0.0 | 17+ | [GitHub JAR](artifacts/1.20.1/simplebackups-fabric-3.1.25.jar) |
-
-原始碼分支：[`fabric/26.3`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.3)、
-[`fabric/26.2`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.2)、
-[`fabric/26.1`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.1)、
-[`fabric/1.21.x`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.x)、
-[`fabric/1.21.1`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.1)、
-[`fabric/1.20.x`](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.20.x)。
-
-### GUI 預覽版
-
-在單人遊戲的世界選擇介面新增**還原備份**按鈕，可讀取一般移植版既有的
-ZIP、ZSTD、SBK 完整、增量與差異備份。可以還原為以「原名-備份時間」命名的新世界，
-也可以取代目前世界。覆蓋前會依設定的格式壓縮備份原世界，在同一清單中標記為
-**回退**，遵循一般備份的保留數量與空間限制。
-
-| Minecraft | GUI 版本 / 原始碼 | 下載 |
-| --- | --- | --- |
-| **26.3** | [26.3.0-gui](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.3-gui) | [GitHub JAR](artifacts/26.3-gui/simplebackups-fabric-26.3.0-gui.jar) |
-| **26.1.x (26.1–26.1.2)** | [26.1.5-gui](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.1-gui) | [GitHub JAR](artifacts/26.1-gui/simplebackups-fabric-26.1.5-gui.jar) |
-
-各 GUI 版本的前置 Mod 與 Java 要求和上方對應的一般移植版相同。安裝時以 GUI JAR 取代一般移植版，
-`mods` 中只保留一個 SimpleBackups Fabric JAR。
+| **26.4**<br>[SimpleBackups Fabric 26.4.0](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.4) | Fabric Loader ≥ 0.20.1<br>Fabric API ≥ 0.169.4+26.4<br>Forge Config API Port ≥ 26.4.2 | 25+ | [GitHub JAR](artifacts/26.4/simplebackups-fabric-26.4.0.jar) |
+| **26.3**<br>[SimpleBackups Fabric 26.3.2](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.3) | Fabric Loader ≥ 0.19.5<br>Fabric API ≥ 0.161.0+26.3<br>Forge Config API Port ≥ 26.3.1 | 25+ | [GitHub JAR](artifacts/26.3/simplebackups-fabric-26.3.2.jar) |
+| **26.2**<br>[SimpleBackups Fabric 26.2.4](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.2) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.158.0+26.2<br>Forge Config API Port ≥ 26.2.1 | 25+ | [GitHub JAR](artifacts/26.2/simplebackups-fabric-26.2.4.jar) |
+| **26.1–26.1.2**<br>[SimpleBackups Fabric 26.1.7](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/26.1) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.149.1+26.1.2<br>Forge Config API Port ≥ 26.1.5 | 25+ | [GitHub JAR](artifacts/26.1/simplebackups-fabric-26.1.7.jar) |
+| **1.21.11**<br>[SimpleBackups Fabric 21.11.6](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.x) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.141.6+1.21.11<br>Forge Config API Port ≥ 21.11.1 | 21+ | [GitHub JAR](artifacts/1.21.11/simplebackups-fabric-21.11.6.jar) |
+| **1.21.9–1.21.10**<br>[SimpleBackups Fabric 21.9.10](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.9) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.134.1+1.21.9<br>Forge Config API Port ≥ 21.9.8 | 21+ | [GitHub JAR](artifacts/1.21.9/simplebackups-fabric-21.9.10.jar) |
+| **1.21.6–1.21.8**<br>[SimpleBackups Fabric 21.6.13](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.6) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.128.2+1.21.6<br>Forge Config API Port ≥ 21.6.4 | 21+ | [GitHub JAR](artifacts/1.21.6/simplebackups-fabric-21.6.13.jar) |
+| **1.21.1**<br>[SimpleBackups Fabric 4.0.30](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.21.1) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.116.15+1.21.1<br>Forge Config API Port ≥ 21.1.1 | 21+ | [GitHub JAR](artifacts/1.21.1/simplebackups-fabric-4.0.30.jar) |
+| **1.20.1**<br>[SimpleBackups Fabric 3.1.25](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.20.x) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.92.12+1.20.1<br>Forge Config API Port ≥ 8.0.0 | 17+ | [GitHub JAR](artifacts/1.20.1/simplebackups-fabric-3.1.25.jar) |
+| **1.19.4**<br>[SimpleBackups Fabric 2.2.11](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.19.x) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.87.2+1.19.4<br>Forge Config API Port ≥ 6.0.2 | 17+ | [GitHub JAR](artifacts/1.19.4/simplebackups-fabric-2.2.11.jar) |
+| **1.19.2**<br>[SimpleBackups Fabric 2.1.15](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.19.2) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.77.0+1.19.2<br>Forge Config API Port ≥ 4.2.11 | 17+ | [GitHub JAR](artifacts/1.19.2/simplebackups-fabric-2.1.15.jar) |
+| **1.18.2**<br>[SimpleBackups Fabric 1.1.18](https://github.com/GaBoron/SimpleBackups-Fabric/tree/fabric/1.18.x) | Fabric Loader ≥ 0.19.3<br>Fabric API ≥ 0.77.0+1.18.2<br>Forge Config API Port ≥ 3.2.4 | 17+ | [GitHub JAR](artifacts/1.18.2/simplebackups-fabric-1.1.18.jar) |
 
 ## 安裝
 
@@ -67,7 +49,7 @@ ZIP、ZSTD、SBK 完整、增量與差異備份。可以還原為以「原名-�
 
 - 世界執行時按排程自動備份
 - 使用 `/simplebackups backup start` 指令手動備份
-- 完整、增量與差異備份模式
+- 支援完整與增量備份，Minecraft 1.20.1 及以上版本也支援差異備份
 - 保留 SimpleBackups 原有的設定名稱與目錄結構
 - 備份鏈合併與儲存空間限制
 - 支援專用伺服器與整合伺服器

@@ -7,3 +7,7 @@
 /docs/PUBLISHING.md
 /docs/UPSTREAM_SYNC.md
 /docs/VERSION_MATRIX.md
+
+# Gradle output from local version branches
+/.gradle/
+/build/
