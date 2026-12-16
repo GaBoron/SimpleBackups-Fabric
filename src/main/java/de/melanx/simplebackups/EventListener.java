@@ -9,8 +9,10 @@ import de.melanx.simplebackups.commands.MergeCommand;
 import de.melanx.simplebackups.commands.PauseCommand;
 import de.melanx.simplebackups.config.CommonConfig;
 import de.melanx.simplebackups.config.ServerConfig;
+import de.melanx.simplebackups.merging.MergerBase;
 import de.melanx.simplebackups.network.Pause;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -27,6 +29,7 @@ public class EventListener {
     public static void register() {
         EventListener listener = new EventListener();
         CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> listener.registerCommands(dispatcher));
+        ServerLifecycleEvents.SERVER_STARTING.register(_ -> MergerBase.deleteUnfinishedMerges());
         ServerTickEvents.END_SERVER_TICK.register(listener::onServerTick);
         ServerPlayConnectionEvents.JOIN.register((handler, _, _) -> listener.onPlayerConnect(handler.player));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, _) -> listener.onPlayerDisconnect(handler.player));

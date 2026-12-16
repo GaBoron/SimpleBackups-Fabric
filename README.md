@@ -1,3 +1,4 @@
+<!-- Modified by the Simple Backups Fabric project in 2026. Adapted from upstream SimpleBackups; Apache-2.0. -->
 # Simple Backups Fabric
 
 <p align="center">
@@ -8,16 +9,10 @@ An unofficial, community-maintained Fabric port of
 [SimpleBackups](https://github.com/ChaoticTrials/SimpleBackups), the scheduled
 and on-demand Minecraft world backup mod created by the upstream authors.
 
-> **A complete, community-maintained Fabric port of SimpleBackups across
-> multiple Minecraft versions, including historical releases and future
-> upstream updates.**
+This version targets **Minecraft 26.1–26.1.2** and corresponds to upstream
+**SimpleBackups 26.1.7**.
 
-This branch targets **Minecraft 26.1–26.1.2** and corresponds to upstream
-**SimpleBackups 26.1.5**. The current 26.2 line is maintained separately on
-`fabric/26.2`. Historical version lines are ported independently from their
-matching upstream source; they are not emulated from one cross-version branch.
-
-## Current 26.1 support
+## Features
 
 - Scheduled and manual full, incremental, and differential backups
 - ZIP, ZSTD, and SBK archives, including chain merging
@@ -26,9 +21,18 @@ matching upstream source; they are not emulated from one cross-version branch.
 - Dedicated server and integrated server operation
 - Optional Cherished Worlds and mc2discord integration, isolated when absent
 
-Required runtime mods are Fabric Loader, Fabric API, and Forge Config API Port.
+Required runtime mods are Fabric Loader **0.19.3 or newer**, Fabric API
+**0.149.1+26.1.2 or newer**, and Forge Config API Port **26.1.5 or newer**.
+Install the matching Minecraft versions of these mods, then place the Simple Backups
+Fabric JAR in the `mods` folder. Start a manual backup with
+`/simplebackups backup start`.
+
 Mod Menu is optional and exposes the configuration screen. XZ and zstd-jni are
-bundled in the release JAR together with their license texts.
+bundled in the release JAR together with their license texts. Commons Compress
+is also bundled.
+
+[Downloads and documentation in all supported languages](https://github.com/GaBoron/SimpleBackups-Fabric#downloads)
+are available on the main project page.
 
 ## Build
 
@@ -40,15 +44,6 @@ JDK automatically:
 ```
 
 The release JAR is written to `build/libs/`.
-
-## Version lines and upstream sync
-
-- [Version matrix and branch policy](docs/VERSION_MATRIX.md)
-- [26.1 platform migration record](docs/MIGRATION_26.1.md)
-- [Future upstream synchronization workflow](docs/UPSTREAM_SYNC.md)
-
-The Fabric branches use the `fabric/<upstream-branch>` convention. Each line
-records its upstream branch/tag/commit and remains independently buildable.
 
 ## Attribution and license
 

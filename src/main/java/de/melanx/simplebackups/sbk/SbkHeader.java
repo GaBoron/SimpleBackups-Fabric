@@ -11,7 +11,7 @@ import java.io.RandomAccessFile;
  * <pre>
  *  Byte   Size  Field
  *  0–7      8   magic = "SBK!V1\r\n"
- *  8        1   format_version
+ *  8        1   format_version         (2 is written; 1 and 2 are read)
  *  9        1   flags
  *  10       1   compression_algorithm  (0 = lzma2, 1 = zstd)
  *  11–14    4   reserved               must be 0x00000000
@@ -29,9 +29,13 @@ import java.io.RandomAccessFile;
 public final class SbkHeader {
 
     public static final byte[] MAGIC = {0x53, 0x42, 0x4B, 0x21, 0x56, 0x31, 0x0D, 0x0A};
-    public static final int FORMAT_VERSION = 1;
+    // Version 2 adds stream_checksum to index entries and chunk timestamps to MCAP streams
+    public static final int FORMAT_VERSION = 2;
+    public static final int MIN_FORMAT_VERSION = 1;
     public static final int DISK_SIZE = 79;
     public static final long DEFAULT_FRAME_SIZE = 16L * 1024 * 1024;
+    /** Larger frame sizes are refused when reading: every frame is decompressed into one array. */
+    public static final long MAX_FRAME_SIZE = 1024L * 1024 * 1024;
 
     public final int formatVersion;
     public final int flags;
@@ -120,7 +124,7 @@ public final class SbkHeader {
 
         // 2. Version
         int version = buf[8] & 0xFF;
-        if (version != FORMAT_VERSION) {
+        if (version < MIN_FORMAT_VERSION || version > FORMAT_VERSION) {
             throw new SbkException("Unsupported SBK format version: " + version);
         }
 
@@ -134,12 +138,23 @@ public final class SbkHeader {
                     + " computed=0x" + Integer.toHexString(computedChecksum));
         }
 
-        // 4. Algorithm
+        // 4. Flags: none are defined, an archive that sets any needs a reader that knows them
+        if (buf[9] != 0) {
+            throw new SbkException("Unsupported SBK header flags 0x" + Integer.toHexString(buf[9] & 0xFF));
+        }
+
+        // 5. Algorithm
         SbkAlgorithm algorithm = SbkAlgorithm.fromId(buf[10] & 0xFF);
 
-        // 5. Reserved bytes must be zero
+        // 6. Reserved bytes must be zero
         if (buf[11] != 0 || buf[12] != 0 || buf[13] != 0 || buf[14] != 0) {
             throw new SbkException("Non-zero reserved bytes in SBK header (bytes 11–14)");
+        }
+
+        // 7. Frame size: frames are located by dividing by it and decompressed into arrays of up to that size
+        long frameSize = SbkHeader.getLongLE(buf, 23);
+        if (frameSize <= 0 || frameSize > MAX_FRAME_SIZE) {
+            throw new SbkException("Invalid frame size " + Long.toUnsignedString(frameSize) + " in SBK header (must be between 1 and " + MAX_FRAME_SIZE + " bytes)");
         }
 
         return new SbkHeader(
@@ -147,7 +162,7 @@ public final class SbkHeader {
                 buf[9] & 0xFF,
                 algorithm,
                 SbkHeader.getLongLE(buf, 15), // file_count
-                SbkHeader.getLongLE(buf, 23), // frame_size_bytes
+                frameSize,                    // frame_size_bytes
                 SbkHeader.getLongLE(buf, 31), // frame_dir_offset
                 SbkHeader.getLongLE(buf, 39), // frame_dir_size
                 SbkHeader.getLongLE(buf, 47), // index_offset

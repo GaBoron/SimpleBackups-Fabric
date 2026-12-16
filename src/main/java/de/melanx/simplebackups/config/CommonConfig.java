@@ -94,7 +94,9 @@ public class CommonConfig {
                 .define("outputPath", "simplebackups");
         backupFormat = builder.comment("Defines the backup format.",
                         "The Fabric port bundles zstd-jni. Custom builds without it can place the jar in " + ToolsLoader.RELATIVE_TOOLS_DIR,
-                        "For more information about this tool, visit its GitHub repo: https://github.com/luben/zstd-jni")
+                        "For more information about this tool, visit its GitHub repo: https://github.com/luben/zstd-jni",
+                        "",
+                        "DISCLAIMER: SBK is a compression format written by AI. All the SBK code was written by AI. More information in my blog post: https://wiki.chaotictrials.de/blog/simplebackups-sbk")
                 .defineEnum("backupFormat", CompressionBase.BackupFormat.ZIP);
         preCopy = builder
                 .comment(
