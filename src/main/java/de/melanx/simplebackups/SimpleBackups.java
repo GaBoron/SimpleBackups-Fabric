@@ -4,8 +4,8 @@
  */
 package de.melanx.simplebackups;
 
-import de.melanx.simplebackups.config.CommonConfig;
-import de.melanx.simplebackups.config.ServerConfig;
+import de.melanx.simplebackups.config.LocalConfig;
+import de.melanx.simplebackups.config.SyncedConfig;
 import de.melanx.simplebackups.network.Pause;
 import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 import net.fabricmc.api.ModInitializer;
@@ -22,12 +22,12 @@ public class SimpleBackups implements ModInitializer {
     @Override
     public void onInitialize() {
         ToolsLoader.init();
-        ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.COMMON, CommonConfig.CONFIG, MODID + "/common.toml");
-        ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.SERVER, ServerConfig.CONFIG, MODID + "/server.toml");
+        ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.COMMON, LocalConfig.CONFIG, MODID + "/common.toml");
+        ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.SERVER, SyncedConfig.CONFIG, MODID + "/server.toml");
         PayloadTypeRegistry.clientboundPlay().register(Pause.TYPE, Pause.CODEC);
         EventListener.register();
 
-        if (CommonConfig.backupsDisabledByJvmArg()) {
+        if (LocalConfig.backupsDisabledByJvmArg()) {
             LOGGER.info("##########################################");
             LOGGER.info("#  Backups are disabled by JVM argument  #");
             LOGGER.info("##########################################");

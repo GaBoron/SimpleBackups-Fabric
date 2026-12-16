@@ -10,7 +10,7 @@ An unofficial, community-maintained Fabric port of
 and on-demand Minecraft world backup mod created by the upstream authors.
 
 This version targets **Minecraft 26.3** and corresponds to upstream
-**SimpleBackups 26.3.0**.
+**SimpleBackups 26.3.2**.
 
 ## Features
 

@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.zip.Deflater;
 
-public class CommonConfig {
+public class LocalConfig {
 
     private static final String JVM_PROP_DISABLE_BACKUPS = "simplebackups.disableBackups";
 
@@ -94,7 +94,9 @@ public class CommonConfig {
                 .define("outputPath", "simplebackups");
         backupFormat = builder.comment("Defines the backup format.",
                         "The Fabric port bundles zstd-jni. Custom builds without it can place the jar in " + ToolsLoader.RELATIVE_TOOLS_DIR,
-                        "For more information about this tool, visit its GitHub repo: https://github.com/luben/zstd-jni")
+                        "For more information about this tool, visit its GitHub repo: https://github.com/luben/zstd-jni",
+                        "",
+                        "DISCLAIMER: SBK is a compression format written by AI. All the SBK code was written by AI. More information in my blog post: https://wiki.chaotictrials.de/blog/simplebackups-sbk")
                 .defineEnum("backupFormat", CompressionBase.BackupFormat.ZIP);
         preCopy = builder
                 .comment(
@@ -172,7 +174,7 @@ public class CommonConfig {
     }
 
     public static boolean backupsDisabledByJvmArg() {
-        return CommonConfig.parseBoolean(System.getProperty(JVM_PROP_DISABLE_BACKUPS), false);
+        return LocalConfig.parseBoolean(System.getProperty(JVM_PROP_DISABLE_BACKUPS), false);
     }
 
     public static int getBackupsToKeep() {
@@ -182,7 +184,7 @@ public class CommonConfig {
     @Deprecated
     // converts config value from milliseconds to minutes
     public static long getTimer() {
-        return CommonConfig.getTimer(true);
+        return LocalConfig.getTimer(true);
     }
 
     public static long getTimer(boolean arePlayersOnline) {

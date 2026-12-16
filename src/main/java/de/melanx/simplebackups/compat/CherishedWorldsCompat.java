@@ -4,7 +4,7 @@
  */
 package de.melanx.simplebackups.compat;
 
-import de.melanx.simplebackups.config.CommonConfig;
+import de.melanx.simplebackups.config.LocalConfig;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -13,7 +13,7 @@ import java.lang.reflect.Method;
 public class CherishedWorldsCompat {
 
     public static boolean isFavorite(String worldName) {
-        if (!CommonConfig.onlyFavorites() || !isLoaded()) {
+        if (!LocalConfig.onlyFavorites() || !isLoaded()) {
             return true;
         }
 

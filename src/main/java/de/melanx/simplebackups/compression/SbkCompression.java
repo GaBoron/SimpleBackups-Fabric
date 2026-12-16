@@ -1,7 +1,7 @@
 package de.melanx.simplebackups.compression;
 
 import de.melanx.simplebackups.SimpleBackups;
-import de.melanx.simplebackups.config.CommonConfig;
+import de.melanx.simplebackups.config.LocalConfig;
 import de.melanx.simplebackups.sbk.SbkWriteOptions;
 import de.melanx.simplebackups.sbk.SbkWriter;
 
@@ -29,7 +29,7 @@ public class SbkCompression extends CompressionBase {
     @Override
     public void makeBackup(Path levelName, Path levelPath, Path outputFile) throws IOException {
         List<Path> acceptedFiles = new ArrayList<>();
-        Files.walkFileTree(levelPath, new CompressionFileVisitor(levelPath) {
+        CompressionFileVisitor visitor = new CompressionFileVisitor(levelPath) {
 
             @Nonnull
             @Override
@@ -38,19 +38,22 @@ public class SbkCompression extends CompressionBase {
 
                 return FileVisitResult.CONTINUE;
             }
-        });
+        };
+        Files.walkFileTree(levelPath, visitor);
 
         SbkWriteOptions options = SbkWriteOptions.builder()
                 .lzmaPreset(this.lzmaPreset())
-                .algorithm(CommonConfig.sbkAlgorithm())
+                .algorithm(LocalConfig.sbkAlgorithm())
                 .build();
 
-        SbkWriter.compress(levelPath, acceptedFiles, levelName, outputFile, options,
+        // Files that cannot be read are handled like in ZIP and ZSTD backups: vanished files are skipped,
+        // others are collected as errors or fail the backup, depending on collectErrors
+        SbkWriter.compress(levelPath, acceptedFiles, levelName, outputFile, options, visitor::visitFileFailed,
                 (completed, total, path) -> SimpleBackups.LOGGER.debug("SBK [{}/{}] {}", completed, total, path));
     }
 
     private int lzmaPreset() {
-        int lvl = CommonConfig.getCompressionLevel();
+        int lvl = LocalConfig.getCompressionLevel();
         // Map config level [-1, 0..9] to LZMA2 preset [0..9]
         // -1 (DEFAULT_COMPRESSION) maps to preset 3
         if (lvl < 0) {
