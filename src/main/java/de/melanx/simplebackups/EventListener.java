@@ -1,58 +1,51 @@
+/*
+ * Modified by the Simple Backups Fabric project in 2026.
+ * This file was adapted from upstream SimpleBackups for the Fabric platform.
+ */
 package de.melanx.simplebackups;
 
 import de.melanx.simplebackups.commands.BackupCommand;
 import de.melanx.simplebackups.commands.MergeCommand;
 import de.melanx.simplebackups.commands.PauseCommand;
+import de.melanx.simplebackups.network.SimpleNetwork;
+import net.fabricmc.fabric.api.command.v1.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.commands.Commands;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraft.server.MinecraftServer;
 
 public class EventListener {
 
     private boolean doBackup;
 
-    @SubscribeEvent
-    public void registerCommands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal(SimpleBackups.MODID)
-                .requires(stack -> ServerConfig.commandsCheatsDisabled() || stack.hasPermission(2))
-                .then(BackupCommand.register())
-                .then(MergeCommand.register())
-                .then(PauseCommand.register()));
-    }
-
-    @SubscribeEvent
-    public void onServerTick(TickEvent.WorldTickEvent event) {
-        //noinspection ConstantConditions
-        if (event.phase == TickEvent.Phase.END && !event.world.isClientSide
-                && event.world.getGameTime() % 20 == 0 && event.world == event.world.getServer().overworld()) {
-            if (!event.world.getServer().getPlayerList().getPlayers().isEmpty() || this.doBackup) {
-                this.doBackup = false;
-
-                boolean done = BackupThread.tryCreateBackup(event.world.getServer());
-                if (done) {
-                    SimpleBackups.LOGGER.info("Backup done.");
-                }
+    public static void register() {
+        EventListener listener = new EventListener();
+        CommandRegistrationCallback.EVENT.register((dispatcher, dedicated) ->
+                dispatcher.register(Commands.literal(SimpleBackups.MODID)
+                        .requires(stack -> ServerConfig.commandsCheatsDisabled() || stack.hasPermission(2))
+                        .then(BackupCommand.register())
+                        .then(MergeCommand.register())
+                        .then(PauseCommand.register())));
+        ServerTickEvents.END_SERVER_TICK.register(listener::onServerTick);
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            if (ConfigHandler.isEnabled()) {
+                SimpleNetwork.pause(handler.player, BackupData.get(server).isPaused());
             }
-        }
+        });
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            // Fabric may fire this callback before removing the departing player.
+            listener.doBackup = server.getPlayerList().getPlayers().stream().noneMatch(player -> player != handler.player);
+        });
     }
 
-    @SubscribeEvent
-    public void onPlayerConnect(PlayerEvent.PlayerLoggedInEvent event) {
-        if (ConfigHandler.isEnabled() && event.getPlayer().getServer() != null) {
-            SimpleBackups.network().pause(event.getPlayer(), BackupData.get(event.getPlayer().getServer()).isPaused());
+    private void onServerTick(MinecraftServer server) {
+        if (server.overworld().getGameTime() % 20 != 0 || (server.getPlayerList().getPlayers().isEmpty() && !this.doBackup)) {
+            return;
         }
-    }
 
-    @SubscribeEvent
-    public void onPlayerDisconnect(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getPlayer() instanceof ServerPlayer player) {
-            //noinspection ConstantConditions
-            if (player.getServer().getPlayerList().getPlayers().isEmpty()) {
-                this.doBackup = true;
-            }
+        this.doBackup = false;
+        if (BackupThread.tryCreateBackup(server)) {
+            SimpleBackups.LOGGER.info("Backup done.");
         }
     }
 }

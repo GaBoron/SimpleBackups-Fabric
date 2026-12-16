@@ -1,0 +1,6 @@
+accessWidener v2 named
+
+accessible field net/minecraft/server/MinecraftServer storageSource Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;
+accessible field net/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess levelId Ljava/lang/String;
+accessible method net/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess checkLock ()V
+accessible field net/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess levelPath Ljava/nio/file/Path;

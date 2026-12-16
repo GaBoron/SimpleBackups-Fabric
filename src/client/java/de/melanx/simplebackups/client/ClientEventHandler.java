@@ -1,4 +1,8 @@
-package de.melanx.simplebackups;
+/*
+ * Modified by the Simple Backups Fabric project in 2026.
+ * This file was adapted from upstream SimpleBackups for the Fabric platform.
+ */
+package de.melanx.simplebackups.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -7,8 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TranslatableComponent;
-import net.minecraftforge.client.event.RenderGameOverlayEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 
 public class ClientEventHandler {
 
@@ -23,13 +26,14 @@ public class ClientEventHandler {
         return isPaused;
     }
 
-    @SubscribeEvent
-    public void onRenderText(RenderGameOverlayEvent event) {
+    public static void register() {
+        HudRenderCallback.EVENT.register(ClientEventHandler::onRenderText);
+    }
+
+    private static void onRenderText(PoseStack poseStack, float tickDelta) {
         if (!isPaused) {
             return;
         }
-
-        PoseStack poseStack = event.getMatrixStack();
 
         poseStack.pushPose();
         GuiComponent.fill(poseStack, 3, 3, 20, 20, 0);
