@@ -1,3 +1,7 @@
+/*
+ * Modified by the Simple Backups Fabric project in 2026.
+ * This file was adapted from upstream SimpleBackups for the Fabric platform.
+ */
 package de.melanx.simplebackups.config;
 
 import de.melanx.simplebackups.StorageSize;
@@ -89,9 +93,7 @@ public class LocalConfig {
         outputPath = builder.comment("Used to define the output path.")
                 .define("outputPath", "simplebackups");
         backupFormat = builder.comment("Defines the backup format.",
-                        "If you choose ZSTD or SBK with ZSTD, you need to download the zstd-jni file and put it in " + ToolsLoader.RELATIVE_TOOLS_DIR,
-                        "A direct download link is here: https://repo1.maven.org/maven2/com/github/luben/zstd-jni/1.5.7-7/zstd-jni-1.5.7-7.jar",
-                        "DO NOT extract the jar file. For more information about this tool, visit its GitHub repo: https://github.com/luben/zstd-jni",
+                        "The Fabric port bundles zstd-jni and XZ.",
                         "",
                         "DISCLAIMER: SBK is a compression format written by AI. All the SBK code was written by AI. More information in my blog post: https://wiki.chaotictrials.de/blog/simplebackups-sbk")
                 .defineEnum("backupFormat", CompressionBase.BackupFormat.ZIP);
@@ -108,12 +110,12 @@ public class LocalConfig {
                 .comment(
                         "SBK will be removed in 27.1",
                         "Compression algorithm for SBK format archives.",
-                        "  LZMA2 - XZ/LZMA2 compression. Requires xz-java in external-dependencies (bundled in the -zstd build).",
-                        "  ZSTD  - Zstandard compression. Requires zstd-jni in external-dependencies (bundled in the -zstd build).",
+                        "  LZMA2 - XZ/LZMA2 compression. Bundled in the Fabric port.",
+                        "  ZSTD  - Zstandard compression. Bundled in the Fabric port.",
                         "          Faster compression and decompression, slightly larger archives.",
                         "  xz-java download link:   https://repo1.maven.org/maven2/org/tukaani/xz/1.12/xz-1.12.jar",
                         "          GitHub repo:     https://github.com/tukaani-project/xz-java",
-                        "  zstd-jni download link:  https://repo1.maven.org/maven2/com/github/luben/zstd-jni/1.5.7-7/zstd-jni-1.5.7-7.jar",
+                        "  zstd-jni download link:  https://repo1.maven.org/maven2/com/github/luben/zstd-jni/1.5.7-29/zstd-jni-1.5.7-29.jar",
                         "           GitHub repo:    https://github.com/luben/zstd-jni",
                         "Has no effect when backupFormat is not SBK."
                 )
@@ -142,7 +144,7 @@ public class LocalConfig {
         builder.comment("WARNING Please check your configuration before using permanently.",
                         "The backup system will ignore these paths and files.")
                 .push("to_ignore");
-        ignoreTempFiles = builder.comment("Automatically ignore temp files created by NeoForge, found with that pattern: \".+\\d{10}\\.neoforge-tmp$\"")
+        ignoreTempFiles = builder.comment("Automatically ignore timestamped temporary files created by loader or game safe-write operations.")
                 .define("ignore_temp_files", true);
         ignoredPaths = builder.comment("All directories that should be excluded from backups",
                         "Format: Enter paths relative to the world directory (e.g., 'logs', 'data/cache')",
