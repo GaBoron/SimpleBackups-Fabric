@@ -12,7 +12,7 @@ Verhalten der entsprechenden Upstream-Version für geplante und manuell
 ausgelöste Welt-Backups und ersetzt die Forge- und NeoForge-Integration durch
 Fabric.
 
-[![Modrinth 下载](docs/badges/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) [![Minecraft 版本](docs/badges/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Apache-2.0](docs/badges/apache.svg)](LICENSE)
+[![Modrinth-Downloads](docs/badges/de-DE/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) [![Minecraft-Versionen](docs/badges/de-DE/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Apache-2.0](docs/badges/de-DE/apache.svg)](LICENSE)
 
 > [!IMPORTANT]
 > Dieses Projekt ist keine offizielle Fabric-Veröffentlichung der

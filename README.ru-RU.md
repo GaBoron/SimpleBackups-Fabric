@@ -11,7 +11,7 @@
 сохраняет поведение автоматического и ручного резервного копирования миров из
 соответствующей версии upstream, заменяя интеграцию Forge и NeoForge на Fabric.
 
-[![Modrinth 下载](docs/badges/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) [![Minecraft 版本](docs/badges/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Apache-2.0](docs/badges/apache.svg)](LICENSE)
+[![Загрузки Modrinth](docs/badges/ru-RU/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) [![Версии Minecraft](docs/badges/ru-RU/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Apache-2.0](docs/badges/ru-RU/apache.svg)](LICENSE)
 
 > [!IMPORTANT]
 > Это не официальная версия для Fabric от авторов SimpleBackups. Сообщайте о

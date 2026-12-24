@@ -10,7 +10,7 @@
 由社区维护的 Fabric 移植版。项目在保留对应上游版本的定时和手动世界备份行为
 的同时，将 Forge 与 NeoForge 平台实现替换为 Fabric 实现。
 
-[![Modrinth 下载](docs/badges/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) [![Minecraft 版本](docs/badges/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Apache-2.0](docs/badges/apache.svg)](LICENSE)
+[![Modrinth 下载](docs/badges/zh-CN/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) [![Minecraft 版本](docs/badges/zh-CN/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Apache-2.0](docs/badges/zh-CN/apache.svg)](LICENSE)
 
 > [!IMPORTANT]
 > 本项目不是 SimpleBackups 原作者发布的官方 Fabric 版本。Fabric 移植版的
