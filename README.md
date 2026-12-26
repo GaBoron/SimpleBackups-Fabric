@@ -11,7 +11,7 @@ An unofficial, community-maintained Fabric port of
 the scheduled and on-demand world-backup behavior of the corresponding upstream
 version while replacing Forge and NeoForge platform integration with Fabric.
 
-[![Modrinth downloads](docs/badges/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) [![Minecraft versions](docs/badges/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Apache-2.0](docs/badges/apache.svg)](LICENSE)
+[![Modrinth](docs/badges/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) ![Fabric](docs/badges/fabric.svg) [![Minecraft versions](docs/badges/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Report issue](docs/badges/issues.svg)](https://github.com/GaBoron/SimpleBackups-Fabric/issues) [![Apache-2.0](docs/badges/apache.svg)](LICENSE)
 
 > [!IMPORTANT]
 > This project is not an official Fabric release by the SimpleBackups authors.

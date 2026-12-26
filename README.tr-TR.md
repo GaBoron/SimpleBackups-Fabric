@@ -11,7 +11,7 @@ tarafından sürdürülen, resmî olmayan Fabric portudur. İlgili upstream sür
 zamanlanmış ve elle başlatılan dünya yedekleme davranışını korurken Forge ve
 NeoForge platform entegrasyonunu Fabric ile değiştirir.
 
-[![Modrinth indirmeleri](docs/badges/tr-TR/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) [![Minecraft sürümleri](docs/badges/tr-TR/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Apache-2.0](docs/badges/tr-TR/apache.svg)](LICENSE)
+[![Modrinth](docs/badges/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) ![Fabric](docs/badges/fabric.svg) [![Minecraft sürümleri](docs/badges/tr-TR/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Sorun bildir](docs/badges/tr-TR/issues.svg)](https://github.com/GaBoron/SimpleBackups-Fabric/issues) [![Apache-2.0](docs/badges/apache.svg)](LICENSE)
 
 > [!IMPORTANT]
 > Bu proje, SimpleBackups geliştiricilerinin resmî Fabric sürümü değildir.

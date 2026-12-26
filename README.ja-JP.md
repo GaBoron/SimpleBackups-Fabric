@@ -11,7 +11,7 @@
 手動ワールドバックアップの動作を維持しつつ、Forge / NeoForge 固有の
 統合部分を Fabric 向けに置き換えています。
 
-[![Modrinth ダウンロード](docs/badges/ja-JP/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) [![Minecraft 対応バージョン](docs/badges/ja-JP/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![Apache-2.0](docs/badges/ja-JP/apache.svg)](LICENSE)
+[![Modrinth](docs/badges/modrinth.svg)](https://modrinth.com/mod/simple-backups-for-fabric) ![Fabric](docs/badges/fabric.svg) [![Minecraft バージョン](docs/badges/ja-JP/minecraft-versions.svg)](https://modrinth.com/mod/simple-backups-for-fabric/versions) [![問題報告](docs/badges/ja-JP/issues.svg)](https://github.com/GaBoron/SimpleBackups-Fabric/issues) [![Apache-2.0](docs/badges/apache.svg)](LICENSE)
 
 > [!IMPORTANT]
 > このプロジェクトは SimpleBackups 作者による公式 Fabric 版ではありません。
